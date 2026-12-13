@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laborator virtual – Conductoare și izolatoare</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#182235}
+  main{max-width:900px;margin:24px auto;padding:20px}
+  h1{text-align:center;color:#173b70;margin-bottom:8px}
+  .sub{text-align:center;color:#52627a;margin-bottom:22px}
+  .panel{background:white;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 16px #172b4d12}
+  .circuit{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:24px;background:#eef4fc;border-radius:12px}
+  .part{min-width:110px;text-align:center;padding:14px;background:white;border:2px solid #c9d7eb;border-radius:12px;font-weight:bold}
+  .wire{width:35px;height:5px;background:#64748b}
+  .icon{font-size:36px;display:block;margin-bottom:6px}
+  select,button{font-size:16px;padding:12px;border-radius:9px;border:1px solid #bdc9d9}
+  select{width:100%;max-width:420px;background:white}
+  button{background:#1859a9;color:white;border:0;cursor:pointer;font-weight:bold}
+  button:hover{background:#104782}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .result{margin-top:16px;padding:15px;border-radius:10px;font-weight:bold;text-align:center}
+  .good{background:#e3f7e9;color:#14652d}.bad{background:#fff0e8;color:#9a3b12}.neutral{background:#edf2f8;color:#44546a}
+  .materials{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+  .material{padding:12px;background:#f5f7fb;border-radius:10px;text-align:center}
+  .material button{width:100%;margin-top:8px;font-size:14px;padding:9px}
+  .note{font-size:13px;color:#59677b;line-height:1.5}
+  footer{text-align:center;color:#69778b;font-size:13px;margin:20px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Conductoare și izolatoare electrice</h1>
+  <div class="sub">Laborator virtual de fizică • Experimentează și descoperă!</div>
+
+  <section class="panel">
+    <h2>1. Alege materialul</h2>
+    <p>Selectează materialul pe care dorești să-l introduci în circuit:</p>
+    <select id="material">
+      <option value="Cupru">Cupru</option>
+      <option value="Aluminiu">Aluminiu</option>
+      <option value="Fier">Fier</option>
+      <option value="Grafit">Grafit</option>
+      <option value="Plastic">Plastic</option>
+      <option value="Lemn uscat">Lemn uscat</option>
+      <option value="Sticlă">Sticlă</option>
+      <option value="Cauciuc">Cauciuc</option>
+    </select>
+    <div class="circuit" style="margin-top:18px">
+      <div class="part"><span class="icon">🔋</span>Baterie</div>
+      <div class="wire"></div>
+      <div class="part"><span class="icon">🧪</span><span id="chosen">Cupru</span><br><small>Material testat</small></div>
+      <div class="wire"></div>
+      <div class="part"><span class="icon" id="bulb">⚫</span>Bec</div>
+    </div>
+    <div id="result" class="result neutral" aria-live="polite">Alege materialul, apoi apasă „Testează”.</div>
+    <div class="actions">
+      <button id="test">Testează materialul</button>
+      <button id="reset" style="background:#64748b">Resetează</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Testează toate materialele</h2>
+    <div class="materials" id="materials"></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Concluzie</h2>
+    <p><b>Conductoarele</b> permit trecerea curentului electric. Exemple: cupru, aluminiu, fier și grafit.</p>
+    <p><b>Izolatoarele</b> nu permit sau limitează foarte mult trecerea curentului electric. Exemple: plastic, sticlă și lemn uscat.</p>
+    <p class="note">Notă: simularea este un model didactic simplificat. Conductivitatea unor materiale, precum lemnul, depinde de umiditate și de condițiile experimentului.</p>
+  </section>
+  <footer>Material didactic pentru disciplina Fizică</footer>
+</main>
+<script>
+const data = {
+  "Cupru": true, "Aluminiu": true, "Fier": true, "Grafit": true,
+  "Plastic": false, "Lemn uscat": false, "Sticlă": false, "Cauciuc": false
+};
+const select = document.getElementById('material');
+const chosen = document.getElementById('chosen');
+const bulb = document.getElementById('bulb');
+const result = document.getElementById('result');
+function test(name) {
+  select.value = name;
+  chosen.textContent = name;
+  if (data[name]) {
+    bulb.textContent = '💡';
+    result.className = 'result good';
+    result.textContent = 'Becul se aprinde! ' + name + ' este un conductor electric.';
+  } else {
+    bulb.textContent = '⚫';
+    result.className = 'result bad';
+    result.textContent = 'Becul rămâne stins. ' + name + ' este un izolator electric.';
+  }
+}
+select.addEventListener('change', () => {
+  chosen.textContent = select.value;
+  bulb.textContent = '⚫';
+  result.className = 'result neutral';
+  result.textContent = 'Ai ales ' + select.value + '. Formulează o ipoteză, apoi testează!';
+});
+document.getElementById('test').addEventListener('click', () => test(select.value));
+document.getElementById('reset').addEventListener('click', () => {
+  select.value = 'Cupru'; chosen.textContent = 'Cupru'; bulb.textContent = '⚫';
+  result.className = 'result neutral';
+  result.textContent = 'Alege materialul, apoi apasă „Testează”.';
+});
+const holder = document.getElementById('materials');
+Object.keys(data).forEach(name => {
+  const item = document.createElement('div');
+  item.className = 'material';
+  item.innerHTML = '<b>' + name + '</b><br><small>Apasă pentru testare</small>';
+  const btn = document.createElement('button');
+  btn.textContent = 'Testează';
+  btn.addEventListener('click', () => test(name));
+  item.appendChild(btn);
+  holder.appendChild(item);
+});
+</script>
+</body>
+</html>

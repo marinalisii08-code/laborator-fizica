@@ -1,0 +1,1 @@
+Simularea ,,Conductoare și izolatoare”
